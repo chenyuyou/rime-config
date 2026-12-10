@@ -16,7 +16,9 @@
 | `weasel.custom.yaml` | Windows 小狼毫 | 微信键盘（不透明）+ Fluent 备选 |
 | `install.sh` | macOS | 合并上游 + 个人层并重载 |
 | `install.ps1` | Windows | 合并上游 + 个人层，调用字号适配并部署 |
-| `adapt-font.ps1` | Windows | 读取本机分辨率/缩放，换算字号后部署 |
+| `adapt-font.ps1` | Windows | 读取本机分辨率/缩放/屏幕尺寸，换算字号后部署 |
+| `adapt-font.sh` | macOS | 同上，写入 squirrel.custom.yaml 并重载鼠须管 |
+| `adapt-font-linux.sh` | Linux | fcitx5 候选框字号，写入 classicui.conf |
 
 ## 两个平台的差异
 
@@ -68,10 +70,32 @@ powershell -ExecutionPolicy RemoteSigned -File adapt-font.ps1
 
 手动覆盖：`adapt-font.ps1 -FontPoint 16`。
 
+macOS 用同样的公式，参数来自 `system_profiler` 和 EDID：
+
+```bash
+bash adapt-font.sh
+```
+
 注意：
 
 - 物理尺寸对齐假设两台机器观看距离接近；台式机离得远，可按观感 +1~2
 - 多显示器时按主屏计算；Rime 的字号是全局的，换屏使用需重跑
+
+### Linux
+
+fcitx5-rime / ibus-rime 与 Windows、macOS 用的是同一套 Rime 方案和词库，但**候选框由输入法框架绘制**，字号不在 Rime 配置里：
+
+- fcitx5：`~/.config/fcitx5/conf/classicui.conf` 的 `Font`
+- ibus：由 GTK 主题决定，没有单独配置项
+
+脚本按框架自动处理：
+
+```bash
+bash adapt-font-linux.sh                 # fcitx5：换算并写入 classicui.conf
+bash adapt-font-linux.sh -FontPoint 14   # 手动指定
+```
+
+依赖 `xrandr`、`python3`，用 `xrdb` 或 `gsettings` 读 DPI，物理尺寸取自 `xrandr --verbose` 的 Dimensions。检测到 ibus 时只输出建议，不改配置。
 
 ## 新机器
 
