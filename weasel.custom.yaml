@@ -1,0 +1,113 @@
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Weasel::UIStyleSettings"
+  modified_time: "Thu Dec 10 16:07:35 2026"
+  rime_version: 1.13.1
+patch:
+  # 微信键盘（不透明）：Mac 端磨砂皮在 Windows 上没有等价实现，
+  # Weasel 不支持窗口透明/模糊，这里用同色系不透明配色
+  "style/color_scheme": wechat
+  "style/color_scheme_dark": wechat_glass_dark
+
+  # 字号：adapt-font.ps1 会按本机分辨率/缩放换算覆盖这三个值
+  "style/font_point": 18
+  "style/label_font_point": 12
+  "style/comment_font_point": 12
+  "style/label_font_face": "Microsoft YaHei"
+  "style/comment_font_face": "Microsoft YaHei"
+  "style/font_face": "Segoe UI Emoji:23:23, Segoe UI Emoji:2a:2a, Segoe UI Emoji:30:39, Segoe UI Emoji:fe0f:fe0f, Segoe UI Emoji:20e3:20e3, Segoe UI, Microsoft YaHei, DengXian, Segoe UI Emoji, Noto Color Emoji, Segoe UI Symbol"
+
+  "style/inline_preedit": true
+  "style/horizontal": true
+
+  "style/layout/corner_radius": 10
+  "style/layout/round_corner": 8
+  "style/layout/border_width": 1
+  "style/layout/shadow_radius": 8
+  "style/layout/shadow_offset_x": 0
+  "style/layout/shadow_offset_y": 3
+  "style/layout/margin_x": 10
+  "style/layout/margin_y": 7
+  "style/layout/hilite_padding": 8
+  "style/layout/candidate_spacing": 16
+
+  "preset_color_schemes/wechat":
+    name: 微信键盘／WeChat
+    author: rime-wechat-glass
+    text_color: 0x888888
+    label_color: 0x999999
+    comment_text_color: 0x999999
+    candidate_text_color: 0x333333
+    hilited_text_color: 0x333333
+    back_color: 0xFFF7F7F7
+    border_color: 0xFFF7F7F7
+    hilited_candidate_back_color: 0xFFE9F6EC
+    hilited_candidate_text_color: 0x4FAE2E
+    hilited_candidate_label_color: 0x4FAE2E
+    hilited_comment_text_color: 0x8FCB9F
+
+  "preset_color_schemes/wechat_glass":
+    name: 微信玻璃／WeChat Glass
+    author: rime-wechat-glass
+    text_color: 0xFF3C3C3C
+    label_color: 0xFF6A6A6A
+    comment_text_color: 0xFF6A6A6A
+    candidate_text_color: 0xFF1A1A1A
+    hilited_text_color: 0xFF1A1A1A
+    back_color: 0xFFFBFBFB
+    border_color: 0xFFFBFBFB
+    shadow_color: 0x33000000
+    hilited_candidate_back_color: 0xFFD2EFCC
+    hilited_candidate_text_color: 0xFF2E8B1E
+    hilited_candidate_label_color: 0xFF2E8B1E
+    hilited_comment_text_color: 0xFF5A9E6A
+
+  "preset_color_schemes/wechat_glass_dark":
+    name: 微信玻璃·深／WeChat Glass Dark
+    author: rime-wechat-glass
+    text_color: 0xFFC8C8C8
+    label_color: 0xFFA0A0A0
+    comment_text_color: 0xFFA0A0A0
+    candidate_text_color: 0xFFF0F0F0
+    hilited_text_color: 0xFFF0F0F0
+    back_color: 0xFF1E1E1E
+    border_color: 0xFF1E1E1E
+    shadow_color: 0x66000000
+    hilited_candidate_back_color: 0xFF2E5A1E
+    hilited_candidate_text_color: 0xFF8FE87A
+    hilited_candidate_label_color: 0xFF8FE87A
+    hilited_comment_text_color: 0xFF6FB85F
+
+  # 备选皮肤，改 color_scheme 即可切换
+  "preset_color_schemes/fluent_light":
+    name: Fluent 浅色
+    author: weasel-fluent
+    text_color: 0xFF8C8C8C
+    label_color: 0xFF8C8C8C
+    comment_text_color: 0xFF8C8C8C
+    candidate_text_color: 0xFF1F1F1F
+    hilited_text_color: 0xFF1F1F1F
+    back_color: 0xFFF9F9F9
+    border_color: 0xFFE6E6E6
+    shadow_color: 0x2A000000
+    hilited_candidate_back_color: 0xFFFEF0E7
+    hilited_candidate_text_color: 0xFFD0570B
+    hilited_candidate_label_color: 0xFFD0570B
+    hilited_comment_text_color: 0xFFD88F5F
+
+  "preset_color_schemes/fluent_dark":
+    name: Fluent 深色
+    author: weasel-fluent
+    text_color: 0xFFA0A0A0
+    label_color: 0xFFA0A0A0
+    comment_text_color: 0xFFA0A0A0
+    candidate_text_color: 0xFFEDEDED
+    hilited_text_color: 0xFFEDEDED
+    back_color: 0xFF2B2B2B
+    border_color: 0xFF3C3C3C
+    shadow_color: 0x66000000
+    hilited_candidate_back_color: 0xFF734A2F
+    hilited_candidate_text_color: 0xFFFAC7A8
+    hilited_candidate_label_color: 0xFFFAC7A8
+    hilited_comment_text_color: 0xFFF8B48A
