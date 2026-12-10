@@ -1,0 +1,62 @@
+# Squirrel 外观自定义
+# 与 squirrel.yaml 分离，更新雾凇拼音不会覆盖这里
+# 改完重新部署：/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel --reload
+config_version: '2026-12-10'
+
+patch:
+  # ---------- 布局与尺寸 ----------
+  style/color_scheme: ice_light
+  style/color_scheme_dark: ice_dark
+  style/font_point: 22              # 候选字字号，嫌小就接着加
+  style/label_font_point: 12        # 序号字号
+  style/comment_font_point: 14      # 注释（拼音/英文释义）字号
+  style/corner_radius: 10           # 外框圆角
+  style/hilited_corner_radius: 6    # 选中项圆角
+  style/border_height: 0
+  style/border_width: 0
+  style/shadow_size: 4              # 阴影，0 为无
+  style/line_spacing: 8             # 行间距
+  style/spacing: 10
+  style/candidate_list_layout: stacked   # stacked 竖排 | linear 单行横排
+  style/translucency: true          # 磨砂背景（配合 alpha < 1）
+  style/inline_preedit: true        # 拼音显示在光标处
+  style/candidate_format: '[label]. [candidate] [comment]'
+
+  # ---------- 亮色主题 ----------
+  preset_color_schemes/ice_light:
+    name: 雾凇·亮
+    font_point: 22
+    label_font_point: 12
+    comment_font_point: 14
+    alpha: 0.95
+    back_color: 0xF2FFFFFF
+    border_color: 0x1A000000
+    candidate_text_color: 0xFF1A1A1A
+    label_color: 0xFFB0B0B0
+    comment_text_color: 0xFF8A8A8A
+    hilited_candidate_back_color: 0xFFDCE9FF
+    hilited_candidate_text_color: 0xFF0F1B2D
+    hilited_candidate_label_color: 0xFF1A73E8
+    hilited_comment_text_color: 0xFF6E7A8A
+    text_color: 0xFF8A8A8A
+    hilited_text_color: 0xFF1A1A1A
+
+  # ---------- 暗色主题 ----------
+  preset_color_schemes/ice_dark:
+    name: 雾凇·暗
+    font_point: 22
+    label_font_point: 12
+    comment_font_point: 14
+    alpha: 0.95
+    back_color: 0xE6282828
+    border_color: 0x1AFFFFFF
+    candidate_text_color: 0xFFE8E8E8
+    label_color: 0xFF808080
+    comment_text_color: 0xFF9A9A9A
+    hilited_candidate_back_color: 0xFF33517E
+    hilited_candidate_text_color: 0xFFFFFFFF
+    hilited_candidate_label_color: 0xFF9EC1FF
+    hilited_comment_text_color: 0xFFC8D6EA
+    text_color: 0xFF9A9A9A
+    hilited_text_color: 0xFFE8E8E8
+  style/font_face: ''

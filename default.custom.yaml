@@ -1,0 +1,9 @@
+# 全局行为：方案列表、快捷键
+patch:
+  # 桌面端只用全拼；双拼/九键文件仍在，随时可加回
+  schema_list:
+    - schema: rime_ice
+
+  # 追加一个更好记的中英标点切换键：Ctrl+;
+  key_binder/bindings/+:
+    - { when: always, toggle: ascii_punct, accept: Control+semicolon }
