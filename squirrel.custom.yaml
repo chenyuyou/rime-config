@@ -21,7 +21,7 @@ patch:
   style/border_width: 4
   style/line_spacing: 3                      # 横排无需行间距
   style/spacing: 4
-  style/font_point: 22                        # 原文 15，按你的习惯放大
+  style/font_point: 20                        # 候选字号
   style/label_font_point: 12
   style/comment_font_point: 14
   style/shadow_size: 4                        # 原文未设，加一点层次
