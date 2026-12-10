@@ -1,4 +1,4 @@
-# 根据当前显示器自动换算候选字号
+﻿# 根据当前显示器自动换算候选字号
 # 第一步：读取分辨率、缩放、逻辑高度
 # 第二步：按 Mac 端基准换算成小狼毫的 font_point
 # 第三步：写回 weasel.custom.yaml 并重新部署
@@ -6,12 +6,14 @@
 # 基准：macOS 鼠须管 font_point 20，MacBook Air 13.6" 默认缩放（逻辑 1470x956）
 # 换算：mac 点 = 逻辑像素；windows 点 = 1/3 逻辑像素的 4/3
 #       pt = 20 * 逻辑高度 / 956 * 0.75
+#       100% 缩放时再乘 0.85（系统 UI 未放大，候选字按比例会偏大）
 param(
     [int]$FontPoint = 0,
     [switch]$NoRestart
 )
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 $RefPoint = 20
 $RefHeight = 956
@@ -46,6 +48,8 @@ if ($FontPoint -gt 0) {
     $pt = $FontPoint
 } else {
     $pt = [int][math]::Round($RefPoint * $logicalH / $RefHeight * $MacWinRatio)
+    # 100% 缩放时系统 UI 本身没放大，按屏高比例算出的字会偏大，再收一档
+    if ($dpi -lt 110) { $pt = [int][math]::Round($pt * 0.85) }
 }
 $labelPt = [int][math]::Round($pt * 13 / 20)
 
