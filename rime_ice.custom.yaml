@@ -1,14 +1,17 @@
 # 雾凇拼音个人补丁（不改上游 rime_ice.schema.yaml）
-patch:
-  # 模糊音：平翘舌、n/l、前后鼻音，双向
-  speller/algebra/+:
-    - derive/^([zcs])h/$1/          # zh→z
-    - derive/^([zcs])([^h])/$1h$2/  # z→zh
-    - derive/^l/n/                  # n→l
-    - derive/^n/l/                  # l→n
-    - derive/ang$/an/
-    - derive/an$/ang/
-    - derive/eng$/en/
-    - derive/en$/eng/
-    - derive/in$/ing/
-    - derive/ing$/in/
+#
+# 模糊音已关闭。想重新启用，取消下面 speller/algebra/+ 的注释并重新部署。
+patch: {}
+
+# patch:
+#   speller/algebra/+:
+#     - derive/^([zcs])h/$1/          # zh→z
+#     - derive/^([zcs])([^h])/$1h$2/  # z→zh
+#     - derive/^l/n/
+#     - derive/^n/l/
+#     - derive/ang$/an/
+#     - derive/an$/ang/
+#     - derive/eng$/en/
+#     - derive/en$/eng/
+#     - derive/in$/ing/
+#     - derive/ing$/in/
