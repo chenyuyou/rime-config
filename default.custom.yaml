@@ -4,6 +4,9 @@ patch:
   schema_list:
     - schema: rime_ice
 
+  # 候选数
+  menu/page_size: 9
+
   # 追加一个更好记的中英标点切换键：Ctrl+;
   key_binder/bindings/+:
     - { when: always, toggle: ascii_punct, accept: Control+semicolon }

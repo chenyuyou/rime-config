@@ -12,14 +12,14 @@ patch:
   style/color_scheme: wechat_glass            # 浅色：磨砂玻璃
   style/color_scheme_dark: wechat_glass_dark  # 深色：自动跟随系统
   style/translucency: true                    # 磨砂玻璃必须开
-  style/candidate_list_layout: linear         # 单行横排
+  style/candidate_list_layout: stacked         # 竖排上下堆叠
   style/text_orientation: horizontal
   style/inline_preedit: true
   style/corner_radius: 8                      # 原文 5，稍微圆一点
   style/hilited_corner_radius: 6
   style/border_height: 2
   style/border_width: 4
-  style/line_spacing: 3
+  style/line_spacing: 6                      # 竖排行间距（原文 3）
   style/spacing: 4
   style/font_point: 22                        # 原文 15，按你的习惯放大
   style/label_font_point: 12
